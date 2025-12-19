@@ -32,8 +32,8 @@ extension KeyboardShortcuts {
 		private var canBecomeKey = false
 		private var eventMonitor: LocalEventMonitor?
 		private var shortcutsNameChangeObserver: NSObjectProtocol?
-		private var windowDidResignKeyObserver: NSObjectProtocol?
-		private var windowDidBecomeKeyObserver: NSObjectProtocol?
+        public var windowDidResignKeyObserver: NSObjectProtocol?
+        public var windowDidBecomeKeyObserver: NSObjectProtocol?
 
 		/**
 		The shortcut name for the recorder.
@@ -69,11 +69,13 @@ extension KeyboardShortcuts {
 		}
 
 		private var cancelButton: NSButtonCell?
+        
+        public var showCancel: Bool = false
 
 		private var showsCancelButton: Bool {
 			get { (cell as? NSSearchFieldCell)?.cancelButtonCell != nil }
 			set {
-				(cell as? NSSearchFieldCell)?.cancelButtonCell = newValue ? cancelButton : nil
+                (cell as? NSSearchFieldCell)?.cancelButtonCell = newValue && showCancel ? cancelButton : nil
 			}
 		}
 
